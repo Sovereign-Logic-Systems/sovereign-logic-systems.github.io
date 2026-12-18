@@ -1,191 +1,175 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="description" content="優雅架構科技社 (SLS) - 專注於決策審計、系統架構與自動化治理。"/>
-    <title>優雅架構科技社 | 決策審計與自動化治理智庫</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans TC', sans-serif; background: #f5f7fa; color: #2c3e50; line-height: 1.6;}
-        .container { max-width: 1000px; margin: 24px auto; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-radius: 8px; overflow: hidden;}
-        .tabs { display: flex; border-bottom: 1px solid #eceff1; background: #fafafa; padding: 0 10px; position: sticky; top: 12px; z-index: 100; }
-        .tab-btn { background: none; border: none; padding: 12px 18px; cursor: pointer; font-size: 0.98em; font-weight: 600; color: #6b7280; transition: all 0.2s ease; border-bottom: 3px solid transparent; margin-bottom: -3px; }
-        .tab-btn:hover { color: #2c3e50; }
-        .tab-btn.active { color: #184e63; border-bottom-color: #184e63; }
-        .tab-content { display: none; animation: fadeIn 0.24s ease; padding-bottom: 40px;}
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        header { background: linear-gradient(135deg, #0f2b44 0%, #20557a 100%); color: white; padding: 44px 28px; text-align: center; }
-        header .badge { font-size: 0.9em; opacity: 0.95; margin-bottom: 10px; display: block; }
-        h1 { font-size: 2em; margin-bottom: 10px; font-weight: 700; letter-spacing: -0.5px; }
-        .tagline { font-size: 1em; margin-bottom: 8px; font-weight: 400; opacity: 0.95; }
-        header p.lead { font-size: 1.02em; margin-top: 14px; font-weight: 500; opacity: 0.95; }
-        section { padding: 28px; border-bottom: 1px solid #eef3f8; }
-        h2 { font-size: 1.25em; color: #184e63; margin-bottom: 14px; font-weight: 700; }
-        h3 { font-size: 1.05em; color: #20323a; margin: 18px 0 10px; font-weight: 700; }
-        .story-box { background: #f5f9fc; border-left: 4px solid #4a7c9e; padding: 16px; margin: 14px 0; border-radius: 6px; }
-        .benefit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0; }
-        .benefit-item { background: #fff; padding: 16px; border-radius: 8px; border-top: 3px solid #4a7c9e; box-shadow: 0 1px 4px rgba(10,20,30,0.03); }
-        .benefit-item strong { color: #184e63; display: block; margin-bottom: 8px; font-weight: 700; }
-        .cta-button { background: #24292e; color: white; padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; }
-        .summary-card { background: white; border-left: 3px solid #4a7c9e; padding: 12px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); }
-        .summary-card .value { font-size: 1.1em; font-weight: 800; margin-top: 6px; color: #18394a; }
-        .code-block { background: #0f1720; color: #d1d5db; padding: 12px; border-radius: 6px; font-family: 'Courier New', monospace; overflow-x: auto; margin: 12px 0; font-size: 0.92em; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
-        .service-card { background: #fff; padding: 14px; border-radius: 8px; border-top: 3px solid #6a11cb; box-shadow: 0 1px 6px rgba(10,20,30,0.03); }
-        .service-card .price { font-weight: 800; color: #1f3f55; margin-top: 8px; }
-        .faq { margin-top: 12px; display: grid; gap: 10px; }
-        .faq-item { background: #fbfdff; padding: 12px; border-radius: 6px; border-left: 3px solid #6a11cb; }
-        footer { text-align: center; padding: 22px; color: #7a8794; font-size: 0.92em; background: #fafafa; border-top: 1px solid #eef3f8; }
-        a.inline { color: #184e63; text-decoration: underline; font-weight: 700; }
-        @media (max-width: 768px) { .container { margin: 12px; } header { padding: 28px 18px; } h1 { font-size: 1.5em; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>優雅架構科技社 | 決策審計與自動化治理智庫</title>
+<meta name="description" content="優雅架構科技社 (SLS) - 專注於決策審計、系統架構與自動化治理。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','Noto Sans TC',sans-serif;background:#f5f7fa;color:#2c3e50;line-height:1.6}
+.container{max-width:1000px;margin:24px auto;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-radius:8px;overflow:hidden}
+header{background:linear-gradient(135deg,#0f2b44 0%,#20557a 100%);color:white;padding:44px 28px;text-align:center}
+header .badge{font-size:0.9em;opacity:0.95;margin-bottom:10px;display:block}
+h1{font-size:2em;margin-bottom:10px;font-weight:700;letter-spacing:-0.5px}
+.tagline{font-size:1em;margin-bottom:8px;font-weight:400;opacity:0.95}
+header p.lead{font-size:1.02em;margin-top:14px;font-weight:500;opacity:0.95}
+header p{margin-top:10px}
+.hero-link{color:#ffffff;text-decoration:underline;font-weight:700}
+section{padding:28px;border-bottom:1px solid #eef3f8}
+h2{font-size:1.25em;color:#184e63;margin-bottom:14px;font-weight:700}
+.benefit-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0}
+.benefit-item{background:#fff;padding:16px;border-radius:8px;border-top:3px solid #4a7c9e;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.benefit-item strong{color:#184e63;display:block;margin-bottom:8px;font-weight:700}
+.cta-button{display:inline-block;background:#24292e;color:white;padding:10px 18px;border:none;border-radius:6px;cursor:pointer;font-size:1em;text-decoration:none}
+.cta-button:hover{background:#0f1419}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.service-card{background:#fff;padding:14px;border-radius:8px;border-top:3px solid #6a11cb;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.service-card .price{font-weight:800;color:#1f3f55;margin-top:8px}
+.faq{margin-top:12px;display:grid;gap:10px}
+.faq-item{background:#fbfdff;padding:12px;border-radius:6px;border-left:3px solid #6a11cb}
+.footer{text-align:center;padding:22px;color:#7a8794;font-size:0.92em;background:#fafafa;border-top:1px solid #eef3f8;line-height:1.7;word-break:break-all}
+a.inline{color:#184e63;text-decoration:underline;font-weight:700}
+@media(max-width:768px){.container{margin:12px}header{padding:28px 18px}h1{font-size:1.5em}section{padding:20px}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="tabs" role="tablist" aria-label="SLS tabs">
-            <button class="tab-btn active" onclick="switchTab(0)" role="tab" aria-selected="true">📱 商業決策版</button>
-            <button class="tab-btn" onclick="switchTab(1)" role="tab" aria-selected="false">📊 技術審查報告</button>
-        </div>
+<div class="container">
 
-        <div id="tab0" class="tab-content active">
-            <header>
-                <span class="badge">優雅架構科技社 · Sovereign Logic Systems</span>
-                <h1>優雅架構科技社</h1>
-                <div class="tagline">Sovereign Logic Systems (SLS) — Decision audit · System resilience · AI governance</div>
-                <p class="lead">We audit AI-driven decisions before they create legal, financial, or reputational damage.</p>
-                            <p>在 AI 出錯之前，替您把關決策的可用範圍與風險。</p>
-                <p style="margin-top:10px; font-size:0.92em; opacity:0.92;">For teams that must sign off on AI, automation, or high-risk system outputs.</p>
-                            <p>適用於需對 AI 或自動化輸出負責的團隊。</p>
-            </header>
+<header>
+<span class="badge">優雅架構科技社 · Sovereign Logic Systems</span>
+<h1>優雅架構科技社</h1>
+<p class="tagline">Sovereign Logic Systems (SLS) — Decision audit · System resilience · AI governance</p>
+<p class="lead">We audit AI-driven decisions before they create legal, financial, or reputational damage.</p>
+<p>在 AI 出錯之前，替您把關決策的可用範圍與風險。</p>
+<p style="font-size:0.95em;opacity:0.9;">For teams that must sign off on AI, automation, or high-risk outputs.</p>
+<p>適用於需對 AI 或自動化輸出負責的團隊。</p>
+<p>由 Reco Fu 主持。完整履歷、規格與實證紀錄見個人站 <a class="hero-link" href="https://recofu.github.io/">https://recofu.github.io/</a></p>
+</header>
 
-            <section>
-                <h2>您真正會需要我們的地方 / When You Actually Need Us</h2>
-                <div class="benefit-list">
-                    <div class="benefit-item">
-                        <strong>系統架構設計 · Architecture</strong>
-                        <p>適合需重構、遷移或面臨瓶頸的團隊。提供雲端基礎設施規劃與效能評估。</p>
-                         <p>Cloud & infra design, migration and performance review.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <strong>決策邏輯與審計 · Decision Audit</strong>
-                        <p>針對 AI 自動化與關鍵流程，提供可追溯、可重現的審計輸出。</p>
-                        <p>Auditable, reproducible decision trace for high-risk outputs.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <strong>AI 與自動化治理 · Governance</strong>
-                        <p>建立責任邊界與「Audit-by-design」架構，降低合規與聲譽風險。</p>
-                        <p>Define accountability and governance for safe AI use.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <strong>方法論與工具 · Practicals</strong>
-                        <p>Turn governance principles into runnable code & SOPs.</p>
-                    </div>
-                </div>
-            </section>
+<section>
+<h2>服務與定價 / Services &amp; Pricing</h2>
+<div class="services-grid">
+<div class="service-card">
+<strong>AI Decision Audit</strong>
+<p style="margin-top:8px;">適用情境：AI 輸出將被採納為法律、財務或高階決策時。</p>
+<p>When AI output affects legal, financial or executive decisions.</p>
+<ul style="margin:10px 0 0 18px;">
+<li>交付物：Decision trace（含來源＋timestamp）</li>
+<li>交付物：Failure mode &amp; confidence boundary analysis</li>
+<li>交付物：Executive-readable risk summary（PDF）與重現步驟</li>
+</ul>
+<div class="price">價格：USD 8,000 – 25,000（視系統複雜度與取證範圍而定）</div>
+</div>
+<div class="service-card">
+<strong>System Failure &amp; Root Cause Review</strong>
+<p style="margin-top:8px;">適用情境：系統表面正常但結果不可解或被質疑時。</p>
+<p>When outcomes are disputed or unexplained.</p>
+<ul style="margin:10px 0 0 18px;">
+<li>交付物：責任邊界與修復優先表</li>
+</ul>
+<div class="price">價格：USD 5,000 – 15,000</div>
+</div>
+<div class="service-card">
+<strong>AI Governance Architecture</strong>
+<p style="margin-top:8px;">適用情境：部署受監管或需董事會批准的 AI 系統。</p>
+<p>For regulated or board-level AI deployments.</p>
+<ul style="margin:10px 0 0 18px;">
+<li>交付物：Audit-by-design 架構與責任矩陣</li>
+<li>交付物：合規上路計畫與驗收標準</li>
+</ul>
+<div class="price">價格：專案制，起價 USD 30,000（視範圍調整）</div>
+</div>
+</div>
+</section>
 
-            <section>
-                <h2>服務與定價 / Services & Pricing</h2>
+<section>
+<h2>實作主軸：各家 Agent 邊界改造</h2>
+<p><strong>痛點：</strong>Agent 能執行，但權限、狀態與責任不清。換一家模型或工具，行為就漂移，事後也查不到誰做了什麼。</p>
+<p style="margin-top:10px;">How do you let agents execute without handing over authority, state, and accountability?</p>
+<p style="margin-top:10px;"><strong>解法：對抗合作架構。</strong>把不同廠商的 Agent 關進受控邊界，不綁單一平台：</p>
+<div class="benefit-list">
+<div class="benefit-item">
+<strong>權限分層</strong>
+<p>能力不是權力，production 寫入須人核准。</p>
+</div>
+<div class="benefit-item">
+<strong>狀態對帳</strong>
+<p>每一步留證據，跨工具、跨模型可回溯。</p>
+</div>
+<div class="benefit-item">
+<strong>人工停機權</strong>
+<p>授權前先問看得到嗎、能自己寫嗎、誰能按停。</p>
+</div>
+</div>
+<p>不宣稱與任何 Agent 廠商有授權或合作關係。本段為跨廠商導入與改造的實作主軸。</p>
+</section>
 
-                <div class="services-grid">
-                    <div class="service-card">
-                        <strong>AI Decision Audit</strong>
-                        <p style="margin-top:8px;">適用情境：AI 輸出將被採納為法律、財務或高階決策時。</p>
-                        <p>When AI output affects legal, financial or executive decisions.</p>
-                        <ul style="margin:10px 0 0 18px;">
-                            <li>交付物：Decision trace（含來源＋timestamp）</li>
-                            <li>交付物：Failure mode & confidence boundary analysis</li>
-                            <li>交付物：Executive-readable risk summary（PDF）與重現步驟</li>
-                        </ul>
-                        <div class="price">價格：USD 8,000 – 25,000（視系統複雜度與取證範圍而定）</div>
-                    </div>
+<section>
+<h2>公開證明：規格、方法、長期實證</h2>
+<p>先定邊界，再談執行。下面三項分別是規格、方法與長期運行紀錄，全部公開可查。</p>
+<div class="services-grid">
+<div class="service-card">
+<strong>1. ROFS-8｜規格</strong>
+<p style="margin-top:8px;">Single Semantic Responsibility 八維拓撲：Human、Machine、Material、Method、Environment、Measurement、Epoch、End-state，先切清每一維負責什麼，再定義彼此關係。</p>
+<p style="margin-top:8px;"><strong>證明什麼：</strong>責任邊界不是口號，有正式規格、版本文件與 commit 歷史。</p>
+<p style="margin-top:8px;"><a class="inline" href="https://github.com/RecoFu/ROFS-8">https://github.com/RecoFu/ROFS-8</a></p>
+</div>
+<div class="service-card">
+<strong>2. 對抗合作架構｜方法</strong>
+<p style="margin-top:8px;">把單一領域 Agent 關進受控邊界。核心一句：能力不是權力。授權前先問看得到嗎、能自己寫嗎、誰能按停；雙節點用狀態對帳取代盲目信任。</p>
+<p style="margin-top:8px;"><strong>證明什麼：</strong>跨廠商 Agent 改造的治理方法，含權限分層、受控降級與人工停機權。</p>
+<p style="margin-top:8px;"><a class="inline" href="https://recofu.github.io/adversarial-collaboration-architecture.html">https://recofu.github.io/adversarial-collaboration-architecture.html</a></p>
+</div>
+<div class="service-card">
+<strong>3. Mouse Account Verification｜長期實證</strong>
+<p style="margin-top:8px;">2012–2020 無人值守金絲雀系統。目的不是預測市場，而是持續風險監測、熔斷執行與可驗證封存；原始紀錄公開，可獨立重算。</p>
+<p style="margin-top:8px;"><strong>證明什麼：</strong>邊界、熔斷與證據保全在真實系統上連續運行九年的紀錄。非投資產品，不構成收益宣稱。</p>
+<p style="margin-top:8px;"><a class="inline" href="https://github.com/RecoFu/mouse-account-verification">https://github.com/RecoFu/mouse-account-verification</a></p>
+</div>
+</div>
+<p style="margin-top:12px;">內部系統與原始營運紀錄不公開。公開的是規格、方法與可重現證據。</p>
+<p>Internal systems and raw records stay private. The method, specification, and reproducible evidence are public.</p>
+</section>
 
-                    <div class="service-card">
-                        <strong>System Failure & Root Cause Review</strong>
-                        <p style="margin-top:8px;">適用情境：系統表面正常但結果不可解或被質疑時。</p>
-                        <p>When outcomes are disputed or unexplained.</p>
-                        <ul style="margin:10px 0 0 18px;">
-                            <li>交付物：責任邊界與修復優先表</li>
-                        </ul>
-                        <div class="price">價格：USD 5,000 – 15,000</div>
-                    </div>
+<section>
+<h2>法遵 / 董事會常見問題 / Legal &amp; Board FAQ</h2>
+<div class="faq">
+<div class="faq-item">
+<strong>Q1：你們能保證 AI 不會錯嗎？／Can you guarantee AI correctness?</strong>
+<p style="margin-top:8px;">A：不能保證正確。Our role is to define and document where AI outputs are safe to use — and where they are not.</p>
+<p>我們不保證結果正確，但會明確標註可用範圍與風險邊界。</p>
+</div>
+<div class="faq-item">
+<strong>Q2：這跟一般顧問有何不同？／How is this different from consulting?</strong>
+<p style="margin-top:8px;">A：顧問給建議；我們交付可驗證、可重現的審計產物，留存證據鏈以供事後檢驗。</p>
+<p>Consultants recommend; we deliver auditable artifacts and reproducible steps.</p>
+</div>
+<div class="faq-item">
+<strong>Q3：如果出事，可以把責任推給你們嗎？／Can we blame you if something goes wrong?</strong>
+<p style="margin-top:8px;">A：我們不承擔決策責任。We make responsibility boundaries explicit before decisions are executed.</p>
+<p>我們在決策執行前，幫您把責任矩陣與簽核點寫清楚。</p>
+</div>
+<div class="faq-item">
+<strong>Q4：你們的結論如何證明不是主觀？／How do we know your findings aren't subjective?</strong>
+<p style="margin-top:8px;">A：所有結論可回溯到來源輸入、timestamp 與重現流程；若結果不可重現，則不交付。</p>
+<p>All conclusions are traceable to source inputs and reproducible steps.</p>
+</div>
+</div>
+</section>
 
-                    <div class="service-card">
-                        <strong>AI Governance Architecture</strong>
-                        <p style="margin-top:8px;">適用情境：部署受監管或需董事會批准的 AI 系統。</p>
-                        <p>For regulated or board-level AI deployments.</p>
-                        <ul style="margin:10px 0 0 18px;">
-                            <li>交付物：Audit-by-design 架構與責任矩陣</li>
-                            <li>交付物：合規上路計畫與驗收標準</li>
-                        </ul>
-                        <div class="price">價格：專案制，起價 USD 30,000（視範圍調整）</div>
-                    </div>
-                </div>
-            </section>
+<section>
+<h2>專案洽詢</h2>
+<p>請附系統或決策背景、期限、現有證據、最終決策者。範圍與責任邊界先寫清，再談執行。</p>
+<p style="margin-top:14px;"><a class="cta-button" href="https://recofu.github.io/">專案洽詢</a></p>
+<p style="margin-top:14px;">📧 <a class="inline" href="mailto:sovereign.logic.sys@gmail.com">sovereign.logic.sys@gmail.com</a></p>
+</section>
 
-            
+<footer class="footer">
+<strong>優雅架構科技社 · Sovereign Logic Systems</strong><br>
+© 2026 Sovereign Logic Systems | 主持人 Reco Fu | 個人站 https://recofu.github.io/ | <a class="inline" href="https://github.com/RecoFu/ROFS-8">ROFS-8 https://github.com/RecoFu/ROFS-8</a> | <a class="inline" href="https://recofu.github.io/adversarial-collaboration-architecture.html">對抗合作架構 https://recofu.github.io/adversarial-collaboration-architecture.html</a>
+</footer>
 
-            <section>
-                <h2>法遵 / 董事會常見問題 / Legal & Board FAQ</h2>
-                <div class="faq">
-                    <div class="faq-item">
-                        <strong>Q1：你們能保證 AI 不會錯嗎？／Can you guarantee AI correctness?</strong>
-                        <p style="margin-top:8px;">A：不能保證正確。Our role is to define and document where AI outputs are safe to use — and where they are not.</p>
-                            <p>我們不保證結果正確，但會明確標註可用範圍與風險邊界。</p>
-                    </div>
-
-                    <div class="faq-item">
-                        <strong>Q2：這跟一般顧問有何不同？／How is this different from consulting?</strong>
-                        <p style="margin-top:8px;">A：顧問給建議；我們交付可驗證、可重現的審計產物，留存證據鏈以供事後檢驗。</p>
-                            <p>Consultants recommend; we deliver auditable artifacts and reproducible steps.</p>
-                    </div>
-
-                    <div class="faq-item">
-                        <strong>Q3：如果出事，可以把責任推給你們嗎？／Can we blame you if something goes wrong?</strong>
-                        <p style="margin-top:8px;">A：我們不承擔決策責任。We make responsibility boundaries explicit before decisions are executed.</p>
-                            <p>我們在決策執行前，幫您把責任矩陣與簽核點寫清楚。</p>
-                    </div>
-
-                    <div class="faq-item">
-                        <strong>Q4：你們的結論如何證明不是主觀？／How do we know your findings aren't subjective?</strong>
-                        <p style="margin-top:8px;">A：所有結論可回溯到來源輸入、timestamp 與重現流程；若結果不可重現，則不交付。</p>
-                            <p>All conclusions are traceable to source inputs and reproducible steps.</p>
-                    </div>
-                </div>
-            </section>
-
-            <footer>
-                <strong>優雅架構科技社 · Sovereign Logic Systems</strong><br/>© 2026 Sovereign Logic Systems | 實務連結：<a href="https://github.com/RecoFu/ROFS-8" class="inline" target="_blank">ROFS-8</a><br/>
-            </footer>
-        </div>
-
-        <div id="tab1" class="tab-content">
-            <div style="background:#f6fbff; padding:20px 24px; border-bottom:1px solid #eef3f8;">
-                <h1 style="margin-bottom:8px;">🎯 系統治理與架構審計 · Architecture & Audit</h1>
-                <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                    <div class="summary-card"><strong>Status</strong><div class="value">ACTIONABLE</div></div>
-                </div>
-            </div>
-
-            
-
-            
-        <footer>
-            <strong>優雅架構科技社 · Sovereign Logic Systems</strong><br/>© 2026 Sovereign Logic Systems | 實務連結：<a href="https://github.com/RecoFu/ROFS-8" class="inline" target="_blank">ROFS-8</a><br/>
-            📧 <a href="mailto:sovereign.logic.sys@gmail.com" class="inline">sovereign.logic.sys@gmail.com</a>  
-            💳 <a href="https://paypal.me/SLSTS" class="inline" target="_blank">PayPal 支付 / Pay</a>
-        </footer>
-        </div>
-    </div>
-
-    <script>
-        function switchTab(index){
-            const tabs = document.querySelectorAll('.tab-content');
-            const btns = document.querySelectorAll('.tab-btn');
-            tabs.forEach((t,i)=>{ t.classList.toggle('active', i===index); });
-            btns.forEach((b,i)=>{ b.classList.toggle('active', i===index); });
-        }
-    </script>
+</div>
 </body>
 </html>
