@@ -28,7 +28,6 @@
         .benefit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0; }
         .benefit-item { background: #fff; padding: 16px; border-radius: 8px; border-top: 3px solid #4a7c9e; box-shadow: 0 1px 4px rgba(10,20,30,0.03); }
         .benefit-item strong { color: #184e63; display: block; margin-bottom: 8px; font-weight: 700; }
-        .gdi-banner { background: #eef6fb; border: 1px dashed #4a7c9e; padding: 14px; border-radius: 8px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 12px; }
         .cta-button { background: #24292e; color: white; padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; }
         .summary-card { background: white; border-left: 3px solid #4a7c9e; padding: 12px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); }
         .summary-card .value { font-size: 1.1em; font-weight: 800; margin-top: 6px; color: #18394a; }
@@ -81,7 +80,6 @@
                     </div>
                     <div class="benefit-item">
                         <strong>方法論與工具 · Practicals</strong>
-                        <p>將 know-how 固化為制度（如 GDI），把治理原則化為可運行代碼與流程。</p>
                         <p>Turn governance principles into runnable code & SOPs.</p>
                     </div>
                 </div>
@@ -108,7 +106,6 @@
                         <p style="margin-top:8px;">適用情境：系統表面正常但結果不可解或被質疑時。</p>
                         <p>When outcomes are disputed or unexplained.</p>
                         <ul style="margin:10px 0 0 18px;">
-                            <li>交付物：不可反駁的 failure chain</li>
                             <li>交付物：責任邊界與修復優先表</li>
                         </ul>
                         <div class="price">價格：USD 5,000 – 15,000</div>
@@ -127,27 +124,7 @@
                 </div>
             </section>
 
-            <section>
-                <h2>實戰案例：自動化資訊審計 (GDI) 🚀</h2>
-                <div class="story-box">
-                    <p><strong>痛點：</strong> 決策者如何確信 AI 摘要資訊未被遺漏且真實無誤？</p>
-                    <p>How can executives trust AI summaries are complete and verifiable?</p>
-                    <p><strong>解法：Google Daily Insights (GDI)</strong></p>
-                    <ul style="margin: 10px 0 12px 20px;">
-                        <li><strong>自動化：</strong> 每日自動擷取全球趨勢，消滅資訊過載。</p>
-                        <p>Automated global trend extraction.</li>
-                        <li><strong>可審計：</strong> 每一則摘要對應原始來源與時間戳，消滅 AI 幻覺。</p>
-                        <p>Each summary links to sources + timestamps.</li>
-                        <li><strong>開源實踐：</strong> 代碼公開驗證，治理原則可被技術複製。</p>
-                        <p>Open source reference implementation.</li>
-                    </ul>
-                    <div class="gdi-banner">
-                        <div><strong>GitHub: Sovereign-Logic-Systems/Google-Daily-Insights</strong><br/><a class="inline" href="https://github.com/Sovereign-Logic-Systems/Google-Daily-Insights/blob/main/README.md" target="_blank">View Project</a></div>
-                        <div style="font-size:0.92em; opacity:0.92;">This project is a reference implementation for AI information audit and decision traceability.</p>
-                            <p>作為 AI 信息審計與決策可追溯的參考實作。</div>
-                    </div>
-                </div>
-            </section>
+            
 
             <section>
                 <h2>法遵 / 董事會常見問題 / Legal & Board FAQ</h2>
@@ -179,8 +156,7 @@
             </section>
 
             <footer>
-                <strong>優雅架構科技社 · Sovereign Logic Systems</strong><br/>
-                © 2026 Sovereign Logic Systems | 實務連結：GDI 開源項目
+                <strong>優雅架構科技社 · Sovereign Logic Systems</strong><br/>© 2026 Sovereign Logic Systems | 實務連結：<a href="https://github.com/RecoFu/ROFS-8" class="inline" target="_blank">ROFS-8</a><br/>
             </footer>
         </div>
 
@@ -188,40 +164,15 @@
             <div style="background:#f6fbff; padding:20px 24px; border-bottom:1px solid #eef3f8;">
                 <h1 style="margin-bottom:8px;">🎯 系統治理與架構審計 · Architecture & Audit</h1>
                 <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                    <div class="summary-card"><strong>Logic Grade</strong><div class="value">8.5 / 10</div></div>
-                    <div class="summary-card"><strong>WCL Risk</strong><div class="value">0.18</div></div>
                     <div class="summary-card"><strong>Status</strong><div class="value">ACTIONABLE</div></div>
                 </div>
-                <p style="margin-top:8px; color:#6b7280; font-size:0.92em;">* 以上為內部架構自我審查指標 (Internal Audit Score)，用於版本間比較與風險自控。</p>
-                    <p>Internal metrics for comparing versions and controlling risk.</p>
             </div>
 
-            <section>
-                <h2>🔍 Logic Audit — 實務驗證 (GDI)</h2>
-                <div class="code-block">
-{
-  "project": "Google-Daily-Insights",
-  "audit_target": "Information Extraction Pipeline",
-  "axioms": ["Log", "Quant", "Falsifiable", "Timestamp"],
-  "validation": "Successful: Audit logs match raw API responses."
-}
-                </div>
-                <p>此驗證證明：能把治理原則轉為可運行代碼與可審計流程。</p>
-                    <p>Demonstrates governance principles implemented as runnable, auditable code.</p>
-            </section>
+            
 
-            <section>
-                <h2>📊 戰略佈局 (20/80 Rule)</h2>
-                <ul style="margin-left:18px;">
-                    <li><strong>20% Stability：</strong> 傳統架構與合規審計，確保系統穩定與可追溯。</p>
-                        <p>Stability & compliance baseline.</li>
-                    <li><strong>80% Velocity：</strong> 以 AI 與自動化提升資訊與決策速度，同時保留審計鏈。</p>
-                        <p>Velocity via AI, preserving auditability.</li>
-                </ul>
-            </section>
+            
         <footer>
-            <strong>優雅架構科技社 · Sovereign Logic Systems</strong><br/>
-            © 2026 Sovereign Logic Systems | 實務連結：GDI 開源項目<br/>
+            <strong>優雅架構科技社 · Sovereign Logic Systems</strong><br/>© 2026 Sovereign Logic Systems | 實務連結：<a href="https://github.com/RecoFu/ROFS-8" class="inline" target="_blank">ROFS-8</a><br/>
             📧 <a href="mailto:sovereign.logic.sys@gmail.com" class="inline">sovereign.logic.sys@gmail.com</a>  
             💳 <a href="https://paypal.me/SLSTS" class="inline" target="_blank">PayPal 支付 / Pay</a>
         </footer>
